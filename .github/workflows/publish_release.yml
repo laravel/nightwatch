@@ -122,7 +122,7 @@ jobs:
           branch: "1.x"
 
       - name: Update Changelog
-        uses: stefanzweifel/changelog-updater-action@1171d74932456fd2049c486b8757956a6adcc11b # v1
+        uses: stefanzweifel/changelog-updater-action@f7c43fed0c8760b25199be6eae5c28fc22830ec6 # v1
         with:
           release-notes: "#${{ steps.notes.outputs.release-notes }}"
           latest-version: "v${{ steps.bump-version.outputs.version }}"
