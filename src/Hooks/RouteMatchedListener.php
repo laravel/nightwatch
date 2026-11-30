@@ -25,6 +25,7 @@ final class RouteMatchedListener
     {
         try {
             $this->nightwatch->attachMiddlewareToRoute($event->route);
+            $this->nightwatch->captureRoutePreview($event->request, $event->route);
         } catch (Throwable $e) {
             $this->nightwatch->report($e, handled: true);
         }

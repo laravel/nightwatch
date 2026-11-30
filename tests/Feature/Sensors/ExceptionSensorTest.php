@@ -240,6 +240,23 @@ class ExceptionSensorTest extends TestCase
         $ingest->assertLatestWrite('request:0.exceptions', 3);
     }
 
+    public function test_it_uses_the_route_path_for_the_execution_preview(): void
+    {
+        $ingest = $this->fakeIngest();
+        Route::get('/reset-password/{token}', function (): void {
+            DB::table('users')->get();
+
+            throw new RuntimeException('Whoops!');
+        });
+
+        $response = $this->get('/reset-password/secret');
+
+        $response->assertServerError();
+        $ingest->assertWrittenTimes(2);
+        $ingest->assertWrite(0, 'exception:0.execution_preview', 'GET /reset-password/{token}');
+        $ingest->assertLatestWrite('query:0.execution_preview', 'GET /reset-password/{token}');
+    }
+
     #[WithEnv('NIGHTWATCH_CAPTURE_EXCEPTION_SOURCE_CODE', '0')]
     public function test_it_can_disable_source_code_capture(): void
     {
