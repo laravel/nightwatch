@@ -45,6 +45,7 @@ use function array_unshift;
 use function debug_backtrace;
 use function env;
 use function in_array;
+use function ltrim;
 use function memory_reset_peak_usage;
 use function preg_match;
 use function preg_split;
@@ -544,6 +545,16 @@ trait CapturesState
     {
         $this->executionState->executionPreview = Str::tinyText(
             $request->getMethod().' '.$request->getBaseUrl().$request->getPathInfo()
+        );
+    }
+
+    /**
+     * @internal
+     */
+    public function captureRoutePreview(Request $request, Route $route): void
+    {
+        $this->executionState->executionPreview = Str::tinyText(
+            $request->getMethod().' '.$request->getBaseUrl().'/'.ltrim($route->uri(), '/')
         );
     }
 
