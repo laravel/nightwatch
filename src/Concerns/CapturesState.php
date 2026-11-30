@@ -46,6 +46,7 @@ use function debug_backtrace;
 use function env;
 use function in_array;
 use function memory_reset_peak_usage;
+use function parse_url;
 use function preg_match;
 use function preg_split;
 use function random_int;
@@ -518,8 +519,16 @@ trait CapturesState
     {
         [$record, $resolver] = $this->sensor->request($request, $response);
 
+        $url = $record->url;
+
         foreach ($this->redactRequestCallbacks as $callback) {
             $this->ignore(static fn () => ($callback)($record));
+        }
+
+        if ($record->url !== $url) {
+            $this->executionState->executionPreview = Str::tinyText(
+                $record->method.' '.(parse_url($record->url, PHP_URL_PATH) ?: '')
+            );
         }
 
         $this->ingest->write($resolver());

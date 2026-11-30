@@ -755,6 +755,26 @@ class FilteringTest extends TestCase
         $ingest->assertLatestWrite('request:0.exception_preview', 'Duplicate key: ***');
     }
 
+    #[WithEnv('APP_URL', 'http://localhost')]
+    public function test_it_redacts_the_execution_preview_with_the_request_redaction_callbacks(): void
+    {
+        $ingest = $this->fakeIngest();
+        Nightwatch::redactRequests(function (Request $request) {
+            $request->url = str_replace('secret', '***', $request->url);
+        });
+        Route::get('/reset-password/{token}', function () {
+            DB::table('users')->get();
+
+            return 'ok';
+        });
+
+        $this->get('/reset-password/secret?foo=bar')->assertOk();
+
+        $ingest->assertWrittenTimes(1);
+        $ingest->assertLatestWrite('request:0.url', 'http://localhost/reset-password/***?foo=bar');
+        $ingest->assertLatestWrite('query:0.execution_preview', 'GET /reset-password/***');
+    }
+
     public function test_it_restores_context_sampling_state_when_ignoring(): void
     {
         Compatibility::removeSamplingFromContext();
