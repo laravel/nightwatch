@@ -1,6 +1,6 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/nightwatch/compare/v1.30.6...1.x)
+## [Unreleased](https://github.com/laravel/nightwatch/compare/v1.30.7...1.x)
 
 ## [v1.28.2](https://github.com/laravel/nightwatch/compare/v1.28.1...v1.28.2) - 2026-06-24
 
@@ -9,6 +9,25 @@
 * Revert "Capture and restore first trace on initial framework boot (#3… by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/386
 
 **Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.28.1...v1.28.2
+
+## [v1.30.7](https://github.com/laravel/nightwatch/compare/v1.30.6...v1.30.7) - 2026-11-30
+
+### What's Changed
+
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/444
+* Bump the composer group in /agent with 5 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/447
+* Bump docker/login-action from 4.6.0 to 4.7.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/448
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/450
+* Bump psr/http-message from 1.1 to 2.0 in /agent in the composer group across 1 directory by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/449
+* Stop reporting a previous job's user on later jobs by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/453
+* Apply exception redaction callbacks to the exception preview by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/454
+* Keep inherited STDOUT and STDERR blocking in the agent by [@jamesdangercarpenter](https://github.com/jamesdangercarpenter) in https://github.com/laravel/nightwatch/pull/457
+* Bump the github-actions group with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/456
+* Fix intermittent PHPUnit crash in prefer-lowest CI on PHP 8.4 by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/458
+* Bump the composer group across 1 directory with 2 updates by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/nightwatch/pull/459
+* Fix changelog update step in release workflow by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/nightwatch/pull/460
+
+**Full Changelog**: https://github.com/laravel/nightwatch/compare/v1.30.6...v1.30.7
 
 ## [v1.30.6](https://github.com/laravel/nightwatch/compare/v1.30.5...v1.30.6) - 2026-10-27
 
