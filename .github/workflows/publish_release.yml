@@ -122,7 +122,7 @@ jobs:
           branch: "1.x"
 
       - name: Update Changelog
-        uses: stefanzweifel/changelog-updater-action@f7c43fed0c8760b25199be6eae5c28fc22830ec6 # v1
+        uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba # v1
         with:
           release-notes: "#${{ steps.notes.outputs.release-notes }}"
           latest-version: "v${{ steps.bump-version.outputs.version }}"
@@ -136,7 +136,7 @@ jobs:
           tag: "v${{ steps.bump-version.outputs.version }}"
           push: true
 
-      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           generate_release_notes: false
           body: ${{ steps.notes.outputs.release-notes }}
